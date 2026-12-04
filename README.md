@@ -1,6 +1,6 @@
 <div align="center">
   <img src="docs/assets/app-icon.png" width="112" alt="Rule34Swift app icon">
-  <h1>Rule34Swift</h1>
+  <h1>Alcyone</h1>
   <p>A native SwiftUI client for browsing Rule34.xxx on iPhone, iPad, and macOS.</p>
 
   <p>
@@ -14,9 +14,9 @@
 
 ## English
 
-Rule34Swift is an ad-free client for searching and viewing posts from Rule34.xxx. The project contains separate iOS and native macOS apps, with shared networking, models, favorites, settings, and image caching.
+Alcyone is an ad-free client for searching and viewing posts from Rule34.xxx. The project contains separate iOS and native macOS apps, with shared networking, models, favorites, settings, and image caching.
 
-> **Unofficial app:** Rule34Swift is an independent third-party project. It is not affiliated with or endorsed by Rule34.xxx or its operators.
+> **Unofficial app:** Alcyone is an independent third-party project. It is not affiliated with or endorsed by Rule34.xxx or its operators.
 > **Content notice:** Rule34.xxx is an 18+ site, and this app displays adult material hosted there. Follow the site's terms and the laws that apply to you.
 
 ### Features
@@ -42,7 +42,7 @@ The API user ID and key are stored locally in the system Keychain, which macOS p
 
 ### Build
 
-Run the build script from the repository root. With no argument, it opens a menu where you can choose iOS, native macOS, or both release builds:
+Run the build script from the repository root. With no argument, it opens a menu where you can choose iOS, native macOS, Android, or all release builds:
 
 ```sh
 ./build.sh
@@ -53,10 +53,11 @@ You can also choose a target directly:
 ```sh
 ./build.sh ios
 ./build.sh mac
+./build.sh android
 ./build.sh github
 ```
 
-The `github` target creates `Rule34Swift.ipa` and `Rule34Swift.dmg` in the repository root. The DMG contains `Rule34Swift.app` and an Applications shortcut. The `mac` target also copies the standalone app to `macOS/build/Rule34Swift.app`. These are development builds: they use ad-hoc signing and are not notarized or prepared for App Store release. The script prepares local files; publish them to a GitHub Release manually.
+The `android` target creates `Alcyone-Android.apk` in the repository root. The `github` target creates `Alcyone.ipa`, `Alcyone.dmg`, and `Alcyone-Android.apk` in the repository root. The DMG contains `Alcyone.app` and an Applications shortcut. The `mac` target also copies the standalone app to `macOS/build/Alcyone.app`. These are development builds: they use ad-hoc signing and are not notarized or prepared for App Store release. The script prepares local files; publish them to a GitHub Release manually.
 
 You can also open either project in Xcode:
 
@@ -69,19 +70,19 @@ Choose the `Rule34SwiftMac` or `Rule34Swift` scheme, respectively.
 
 ### Opening the macOS app
 
-The macOS build is ad-hoc signed and is not notarized, so Gatekeeper may block it on first launch. After trying to open the app, go to **System Settings → Privacy & Security**, scroll to **Security**, choose **Open Anyway** for Rule34Swift, then confirm **Open**. See [Apple's instructions](https://support.apple.com/en-us/102445).
+The macOS build is ad-hoc signed and is not notarized, so Gatekeeper may block it on first launch. After trying to open the app, go to **System Settings → Privacy & Security**, scroll to **Security**, choose **Open Anyway** for Alcyone, then confirm **Open**. See [Apple's instructions](https://support.apple.com/en-us/102445).
 
 If you trust the copy downloaded from this repository, you can instead remove its quarantine attribute in Terminal:
 
 ```sh
-xattr -cr /Applications/Rule34Swift.app
+xattr -cr /Applications/Alcyone.app
 ```
 
 ### Project layout
 
 | Path | Contents |
 | --- | --- |
-| `Rule34Swift/` | Shared models, services, settings, and persistence |
+| `src/` | Shared models, services, settings, and persistence |
 | `iOS/` | iPhone and iPad Xcode project |
 | `macOS/` | Native macOS app and Xcode project |
 
@@ -94,9 +95,9 @@ The iOS and macOS apps keep their local app data separately. Use the favorites J
 
 ## Русский
 
-Rule34Swift — клиент без рекламы для поиска и просмотра публикаций с Rule34.xxx. В проект входят отдельные приложения для iOS и macOS, которые используют общие сетевые службы, модели, избранное, настройки и кэш изображений.
+Alcyone — клиент без рекламы для поиска и просмотра публикаций с Rule34.xxx. В проект входят отдельные приложения для iOS и macOS, которые используют общие сетевые службы, модели, избранное, настройки и кэш изображений.
 
-> **Неофициальное приложение:** Rule34Swift — независимый сторонний проект. Он не является официальным приложением Rule34.xxx и не связан с администрацией сайта.
+> **Неофициальное приложение:** Alcyone — независимый сторонний проект. Он не является официальным приложением Rule34.xxx и не связан с администрацией сайта.
 > **Предупреждение о содержимом:** Rule34.xxx — сайт категории 18+, и приложение показывает размещённые там материалы для взрослых. Соблюдайте правила сайта и законы вашей страны.
 
 ### Возможности
@@ -133,10 +134,11 @@ ID пользователя и API-ключ хранятся локально в
 ```sh
 ./build.sh ios
 ./build.sh mac
+./build.sh android
 ./build.sh github
 ```
 
-Команда `github` создаёт в корне `Rule34Swift.ipa` и `Rule34Swift.dmg`. В DMG находятся `Rule34Swift.app` и ярлык Applications. Команда `mac` также сохраняет отдельное приложение в `macOS/build/Rule34Swift.app`. Это сборки для разработки: они подписываются ad-hoc, не проходят нотариальное заверение и не подготовлены к публикации в App Store. Скрипт готовит файлы локально; в GitHub Releases их нужно загрузить вручную.
+Команда `android` создаёт в корне `Alcyone-Android.apk`. Команда `github` создаёт в корне `Alcyone.ipa`, `Alcyone.dmg` и `Alcyone-Android.apk`. В DMG находятся `Alcyone.app` и ярлык Applications. Команда `mac` также сохраняет отдельное приложение в `macOS/build/Alcyone.app`. Это сборки для разработки: они подписываются ad-hoc, не проходят нотариальное заверение и не подготовлены к публикации в App Store. Скрипт готовит файлы локально; в GitHub Releases их нужно загрузить вручную.
 
 Проекты можно открыть и собрать в Xcode:
 
@@ -149,19 +151,19 @@ open iOS/Rule34Swift.xcodeproj
 
 ### Первый запуск приложения на macOS
 
-Сборка для macOS подписана ad-hoc и не нотариально заверена, поэтому Gatekeeper может заблокировать первый запуск. Сначала попробуйте открыть приложение, затем перейдите в **Системные настройки → Конфиденциальность и безопасность**, прокрутите до раздела **Безопасность**, нажмите **Всё равно открыть** напротив Rule34Swift и подтвердите запуск. Подробности — в [инструкции Apple](https://support.apple.com/ru-ru/102445).
+Сборка для macOS подписана ad-hoc и не нотариально заверена, поэтому Gatekeeper может заблокировать первый запуск. Сначала попробуйте открыть приложение, затем перейдите в **Системные настройки → Конфиденциальность и безопасность**, прокрутите до раздела **Безопасность**, нажмите **Всё равно открыть** напротив Alcyone и подтвердите запуск. Подробности — в [инструкции Apple](https://support.apple.com/ru-ru/102445).
 
 Если вы доверяете копии, загруженной из этого репозитория, можно вместо этого удалить атрибут карантина через Терминал:
 
 ```sh
-xattr -cr /Applications/Rule34Swift.app
+xattr -cr /Applications/Alcyone.app
 ```
 
 ### Структура проекта
 
 | Путь | Содержимое |
 | --- | --- |
-| `Rule34Swift/` | Общие модели, службы, настройки и локальное хранение данных |
+| `src/` | Общие модели, службы, настройки и локальное хранение данных |
 | `iOS/` | Проект Xcode для iPhone и iPad |
 | `macOS/` | Нативное приложение и проект Xcode для macOS |
 

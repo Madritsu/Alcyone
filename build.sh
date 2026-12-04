@@ -3,13 +3,16 @@ set -euo pipefail
 
 IOS_PROJECT="iOS/Rule34Swift.xcodeproj"
 IOS_SCHEME="Rule34Swift"
+IOS_PRODUCT_NAME="Alcyone"
 MAC_PROJECT="macOS/Rule34SwiftMac.xcodeproj"
 MAC_SCHEME="Rule34SwiftMac"
-TARGET_APP_NAME="Rule34Swift-Unsigned.app"
-IPA_NAME="Rule34Swift.ipa"
-DMG_NAME="Rule34Swift.dmg"
+TARGET_APP_NAME="Alcyone-Unsigned.app"
+IPA_NAME="Alcyone.ipa"
+DMG_NAME="Alcyone.dmg"
+ANDROID_APK_NAME="Alcyone-Android.apk"
 
 ROOT_DIR="$(pwd)"
+ANDROID_DIR="$ROOT_DIR/android"
 BUILD_ROOT="$(mktemp -d /tmp/r34swift-build.XXXXXX)"
 SYMROOT="$BUILD_ROOT/build"
 DERIVED_DATA="$BUILD_ROOT/DerivedData"
@@ -35,11 +38,14 @@ if [ $# -ge 1 ]; then
     mac|macos)
       BUILD_TARGET="mac"
       ;;
+    android)
+      BUILD_TARGET="android"
+      ;;
     github)
       BUILD_TARGET="github"
       ;;
     *)
-      echo "Unknown target: $1. Valid targets: ios, mac, github"
+      echo "Unknown target: $1. Valid targets: ios, mac, android, github"
       exit 1
       ;;
   esac
@@ -47,8 +53,9 @@ else
   echo "=== Select Build Target ==="
   echo "1) iPhone (iOS .ipa)"
   echo "2) Mac (native macOS .app)"
-  echo "3) GitHub release files (iOS .ipa + macOS .dmg)"
-  read -rp "Enter choice [1-3]: " CHOICE
+  echo "3) Android (.apk)"
+  echo "4) GitHub release files (iOS .ipa + macOS .dmg + Android .apk)"
+  read -rp "Enter choice [1-4]: " CHOICE
   case "$CHOICE" in
     1)
       BUILD_TARGET="iphone"
@@ -57,6 +64,9 @@ else
       BUILD_TARGET="mac"
       ;;
     3)
+      BUILD_TARGET="android"
+      ;;
+    4)
       BUILD_TARGET="github"
       ;;
     *)
@@ -68,6 +78,32 @@ fi
 
 echo "=== Start project build ($BUILD_TARGET) ==="
 echo "Using local temp build root: $BUILD_ROOT"
+
+build_android() {
+  echo "=== Building Android APK ==="
+  cd "$ANDROID_DIR"
+
+  if [ -f "./gradlew" ]; then
+    chmod +x ./gradlew
+    ./gradlew --no-daemon clean assembleRelease
+  else
+    echo "Android Gradle wrapper not found: $ANDROID_DIR/gradlew"
+    return 1
+  fi
+
+  ANDROID_APK_SOURCE="$ANDROID_DIR/app/build/outputs/apk/release/Alcyone.apk"
+  if [ ! -f "$ANDROID_APK_SOURCE" ]; then
+    echo "Android APK not found: $ANDROID_APK_SOURCE"
+    return 1
+  fi
+
+  cp "$ANDROID_APK_SOURCE" "$ROOT_DIR/$ANDROID_APK_NAME"
+  echo "=== Done: $ROOT_DIR/$ANDROID_APK_NAME ==="
+}
+
+if [ "$BUILD_TARGET" = "android" ] || [ "$BUILD_TARGET" = "github" ]; then
+  build_android
+fi
 
 if [ "$BUILD_TARGET" = "iphone" ] || [ "$BUILD_TARGET" = "github" ]; then
   # Build to local temp directories to avoid VMware Shared Folders I/O issues.
@@ -90,8 +126,11 @@ if [ "$BUILD_TARGET" = "iphone" ] || [ "$BUILD_TARGET" = "github" ]; then
   APP_DIR="$SYMROOT/Release-iphoneos"
   cd "$APP_DIR" || { echo "Build output folder not found: $APP_DIR"; exit 1; }
 
-  if [ -d "$IOS_SCHEME.app" ]; then
-    mv "$IOS_SCHEME.app" "$TARGET_APP_NAME"
+  if [ -d "$IOS_PRODUCT_NAME.app" ]; then
+    mv "$IOS_PRODUCT_NAME.app" "$TARGET_APP_NAME"
+  else
+    echo "Build output not found: $IOS_PRODUCT_NAME.app"
+    exit 1
   fi
 
   echo "=== Applying ad-hoc signature ==="
@@ -131,7 +170,7 @@ if [ "$BUILD_TARGET" = "mac" ] || [ "$BUILD_TARGET" = "github" ]; then
   APP_DIR="$SYMROOT/Release"
   cd "$APP_DIR" || { echo "Build output folder not found: $APP_DIR"; exit 1; }
 
-  TARGET_MAC_APP="Rule34Swift.app"
+  TARGET_MAC_APP="Alcyone.app"
 
   echo "=== Applying ad-hoc signature ==="
   codesign --force --deep --sign - "$TARGET_MAC_APP"
@@ -148,14 +187,14 @@ if [ "$BUILD_TARGET" = "mac" ] || [ "$BUILD_TARGET" = "github" ]; then
     echo "=== Creating macOS DMG ==="
     DMG_ROOT="$BUILD_ROOT/dmg-root"
     DMG_MOUNT="$BUILD_ROOT/dmg-mount"
-    TEMP_DMG="$BUILD_ROOT/Rule34Swift-rw.dmg"
+    TEMP_DMG="$BUILD_ROOT/Alcyone-rw.dmg"
     mkdir -p "$DMG_ROOT"
     ditto "$ROOT_DIR/macOS/build/$TARGET_MAC_APP" "$DMG_ROOT/$TARGET_MAC_APP"
     mkdir -p "$DMG_MOUNT"
     rm -f "$ROOT_DIR/$DMG_NAME"
 
     hdiutil create \
-      -volname "Rule34Swift" \
+      -volname "Alcyone" \
       -srcfolder "$DMG_ROOT" \
       -ov \
       -format UDRW \
@@ -199,7 +238,7 @@ on run argv
       set background color to {43690, 58853, 42148}
     end tell
 
-    set position of item "Rule34Swift.app" of mountFolder to {225, 225}
+    set position of item "Alcyone.app" of mountFolder to {225, 225}
     set position of item "Applications" of mountFolder to {690, 225}
     close front Finder window
   end tell
@@ -218,5 +257,6 @@ APPLESCRIPT
     echo "=== GitHub release files ready ==="
     echo "iOS: $ROOT_DIR/$IPA_NAME"
     echo "macOS: $ROOT_DIR/$DMG_NAME"
+    echo "Android: $ROOT_DIR/$ANDROID_APK_NAME"
   fi
 fi

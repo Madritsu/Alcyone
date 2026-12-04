@@ -15,7 +15,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "111111111111111111111401"
-               BuildableName = "Rule34Swift.app"
+               BuildableName = "Alcyone.app"
                BlueprintName = "Rule34Swift"
                ReferencedContainer = "container:Rule34Swift.xcodeproj">
             </BuildableReference>
@@ -45,7 +45,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "111111111111111111111401"
-            BuildableName = "Rule34Swift.app"
+            BuildableName = "Alcyone.app"
             BlueprintName = "Rule34Swift"
             ReferencedContainer = "container:Rule34Swift.xcodeproj">
          </BuildableReference>
@@ -62,7 +62,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "111111111111111111111401"
-            BuildableName = "Rule34Swift.app"
+            BuildableName = "Alcyone.app"
             BlueprintName = "Rule34Swift"
             ReferencedContainer = "container:Rule34Swift.xcodeproj">
          </BuildableReference>

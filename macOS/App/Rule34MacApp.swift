@@ -115,7 +115,7 @@ private struct MacSettingsView: View {
                             .background(.white.opacity(0.09), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                         VStack(alignment: .leading, spacing: 3) {
                             Text("Settings").font(.system(size: 25, weight: .bold, design: .rounded)).foregroundStyle(.white)
-                            Text("Personalize your Rule34Swift client")
+                            Text("Personalize your Alcyone client")
                                 .font(.system(size: 12, weight: .medium)).foregroundStyle(.white.opacity(0.48))
                         }
                         Spacer()

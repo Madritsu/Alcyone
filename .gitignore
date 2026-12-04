@@ -1,5 +1,25 @@
 .DS_Store
 **/.DS_Store
-Rule34Swift.ipa
-Rule34Swift.dmg
-macOS/build/
+# Build output and distributable packages
+build/
+DerivedData/
+**/build/
+*.dmg
+*.ipa
+*.apk
+*.aab
+*.xcarchive/
+
+# Android / Gradle local files
+.gradle/
+**/.gradle/
+local.properties
+keystore.properties
+*.jks
+*.keystore
+
+# IDE and user-specific project state
+.idea/
+**/.idea/
+*.xcuserstate
+xcuserdata/
