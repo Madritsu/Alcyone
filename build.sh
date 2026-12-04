@@ -10,9 +10,9 @@ TARGET_APP_NAME="Alcyone-Unsigned.app"
 IPA_NAME="Alcyone.ipa"
 DMG_NAME="Alcyone.dmg"
 ANDROID_APK_NAME="Alcyone-Android.apk"
-
-ROOT_DIR="$(pwd)"
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ANDROID_DIR="$ROOT_DIR/android"
+ANDROID_LOCAL_PROPERTIES="$ANDROID_DIR/local.properties"
 BUILD_ROOT="$(mktemp -d /tmp/r34swift-build.XXXXXX)"
 SYMROOT="$BUILD_ROOT/build"
 DERIVED_DATA="$BUILD_ROOT/DerivedData"
@@ -81,6 +81,33 @@ echo "Using local temp build root: $BUILD_ROOT"
 
 build_android() {
   echo "=== Building Android APK ==="
+
+  # Pick an SDK installed on the current machine. Keep local.properties local
+  # and rewrite stale paths copied from another OS or computer.
+  ANDROID_SDK=""
+  if [ -f "$ANDROID_LOCAL_PROPERTIES" ]; then
+    EXISTING_SDK="$(sed -n 's/^sdk\.dir=//p' "$ANDROID_LOCAL_PROPERTIES" | head -n 1 | sed 's/\\\\:/\:/g; s/\\\\\\\\/\\/g')"
+    if [ -n "$EXISTING_SDK" ] && [ -d "$EXISTING_SDK/platform-tools" ] && [ -d "$EXISTING_SDK/platforms" ]; then
+      ANDROID_SDK="$EXISTING_SDK"
+    fi
+  fi
+
+  if [ -z "$ANDROID_SDK" ]; then
+    for SDK_CANDIDATE in "${ANDROID_HOME:-}" "${ANDROID_SDK_ROOT:-}" "$HOME/Library/Android/sdk" "$HOME/Android/Sdk"; do
+      if [ -n "$SDK_CANDIDATE" ] && [ -d "$SDK_CANDIDATE/platform-tools" ] && [ -d "$SDK_CANDIDATE/platforms" ]; then
+        ANDROID_SDK="$SDK_CANDIDATE"
+        break
+      fi
+    done
+  fi
+
+  if [ -z "$ANDROID_SDK" ]; then
+    echo "Android SDK not found. Install it in Android Studio or set ANDROID_HOME / ANDROID_SDK_ROOT."
+    return 1
+  fi
+
+  printf 'sdk.dir=%s\n' "$ANDROID_SDK" > "$ANDROID_LOCAL_PROPERTIES"
+  echo "Using Android SDK: $ANDROID_SDK"
   cd "$ANDROID_DIR"
 
   if [ -f "./gradlew" ]; then
@@ -106,6 +133,7 @@ if [ "$BUILD_TARGET" = "android" ] || [ "$BUILD_TARGET" = "github" ]; then
 fi
 
 if [ "$BUILD_TARGET" = "iphone" ] || [ "$BUILD_TARGET" = "github" ]; then
+  cd "$ROOT_DIR"
   # Build to local temp directories to avoid VMware Shared Folders I/O issues.
   xcodebuild clean build \
     -project "$IOS_PROJECT" \
