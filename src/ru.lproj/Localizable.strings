@@ -137,3 +137,36 @@
 "CAPTCHA required. Tap to verify." = "Требуется CAPTCHA. Нажмите, чтобы пройти проверку.";
 "Complete Rule34 verification" = "Пройдите проверку Rule34";
 "Age verification" = "Проверка возраста";
+
+/* Updates */
+"Updates" = "Обновления";
+"Version" = "Версия";
+"Check for updates" = "Проверить обновления";
+"Check for updates automatically" = "Проверять обновления автоматически";
+"Checking for updates…" = "Проверка обновлений…";
+"You're up to date" = "У вас последняя версия";
+"Alcyone %@ is the latest version." = "Alcyone %@ — последняя версия.";
+"Alcyone %@ is available" = "Доступна версия Alcyone %@";
+"You have %@. Size: %@" = "У вас %@. Размер: %@";
+"The app will download the update, replace itself and restart." = "Приложение скачает обновление, заменит себя и перезапустится.";
+"iOS cannot install apps by itself: the IPA will be saved to a folder you choose (for example Downloads) and installed with your sideloading tool." = "iOS не умеет устанавливать приложения сама: IPA сохранится в выбранную папку (например, «Загрузки»), а установить его нужно через ваш инструмент сайдлоадинга.";
+"Updates come from GitHub Releases. iOS saves the IPA to a folder you choose; install it with your sideloading tool." = "Обновления берутся из GitHub Releases. iOS сохраняет IPA в выбранную папку; установите его через ваш инструмент сайдлоадинга.";
+"Skip this version" = "Пропустить версию";
+"Later" = "Позже";
+"Install and restart" = "Установить и перезапустить";
+"Downloading Alcyone %@…" = "Загрузка Alcyone %@…";
+"Installing the update. Alcyone will restart…" = "Установка обновления. Alcyone перезапустится…";
+"Alcyone %@ is downloaded" = "Alcyone %@ загружен";
+"Choose where to save the IPA file." = "Выберите, куда сохранить файл IPA.";
+"Save…" = "Сохранить…";
+"Saved" = "Сохранено";
+"Alcyone %@ is saved. Install it with your sideloading tool." = "Alcyone %@ сохранён. Установите его через ваш инструмент сайдлоадинга.";
+"Update failed" = "Не удалось обновить";
+"Open releases page" = "Открыть страницу релизов";
+"Close" = "Закрыть";
+"No releases were found on GitHub." = "На GitHub не найдено релизов.";
+"The latest release has no file for this platform." = "В последнем релизе нет файла для этой платформы.";
+"GitHub answered with HTTP %ld." = "GitHub ответил кодом HTTP %ld.";
+"The downloaded file is damaged (checksum mismatch). Try again." = "Загруженный файл повреждён (не совпала контрольная сумма). Попробуйте ещё раз.";
+"Alcyone cannot replace itself in this location. Move it to the Applications folder and try again." = "Alcyone не может заменить себя в этой папке. Перенесите приложение в «Программы» и попробуйте снова.";
+"Installation failed: %@" = "Ошибка установки: %@";

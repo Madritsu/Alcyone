@@ -110,7 +110,7 @@ struct GalleryScreen: View {
                             Image(systemName: "keyboard.chevron.compact.down")
                                 .font(.title3)
                         }
-                        .tint(.accentColor)
+                        .tint(.alcyoneAccent)
                     }
                 }
                 #endif
@@ -202,7 +202,7 @@ struct GalleryScreen: View {
                     Image(systemName: "magnifyingglass")
                 }
                 .buttonStyle(.borderedProminent)
-                .tint(.accentColor)
+                .tint(.alcyoneAccent)
                 .disabled(settings.searchSourceMode == .api && !settings.hasCredentials)
             }
 
@@ -214,7 +214,7 @@ struct GalleryScreen: View {
                                 model.applySuggestion(item)
                             }
                             .buttonStyle(.bordered)
-                            .tint(.accentColor)
+                            .tint(.alcyoneAccent)
                         }
                     }
                 }
@@ -228,7 +228,7 @@ struct GalleryScreen: View {
         HStack {
             if model.isLoading {
                 ProgressView()
-                    .tint(.accentColor)
+                    .tint(.alcyoneAccent)
                 Text("Loading")
             } else if model.ageVerificationDetected {
                 HStack {

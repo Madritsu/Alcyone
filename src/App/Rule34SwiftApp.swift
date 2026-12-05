@@ -1,5 +1,9 @@
 import SwiftUI
 
+extension Color {
+    static let alcyoneAccent = Color(red: 1.0, green: 160.0 / 255.0, blue: 10.0 / 255.0)
+}
+
 @main
 struct Rule34SwiftApp: App {
     @StateObject private var settings = AppSettings()
@@ -9,6 +13,7 @@ struct Rule34SwiftApp: App {
         WindowGroup {
             ContentView(settings: settings)
                 .preferredColorScheme(.dark)
+                .updatePrompts()
                 .frame(minWidth: 900, minHeight: 600)
         }
         .defaultSize(width: 1200, height: 800)
@@ -18,6 +23,7 @@ struct Rule34SwiftApp: App {
         WindowGroup {
             ContentView(settings: settings)
                 .preferredColorScheme(.dark)
+                .updatePrompts()
         }
         #endif
     }

@@ -138,7 +138,7 @@ struct ProfileView: View {
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
-                .tint(.accentColor)
+                .tint(.alcyoneAccent)
 
                 if account.isLoggedIn {
                     Button(role: .destructive) {
@@ -171,7 +171,7 @@ struct ProfileView: View {
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(.borderedProminent)
-            .tint(.accentColor)
+            .tint(.alcyoneAccent)
         }
         .padding(14)
         .r34Glass(cornerRadius: 20, interactive: true)
@@ -185,7 +185,7 @@ struct ProfileView: View {
                 Spacer()
                 if account.isLoading {
                     ProgressView()
-                        .tint(.accentColor)
+                        .tint(.alcyoneAccent)
                 }
             }
 

@@ -43,7 +43,7 @@ struct R34VideoPlayerView: View {
 
             if model.isBuffering {
                 ProgressView()
-                    .tint(.accentColor)
+                    .tint(.alcyoneAccent)
                     .scaleEffect(1.15)
             }
 
@@ -142,7 +142,7 @@ struct R34VideoPlayerView: View {
                         }
                     }
                 )
-                    .tint(.accentColor)
+                    .tint(.alcyoneAccent)
 
                 Text(model.durationText)
                     .font(.caption.monospacedDigit().weight(.semibold))

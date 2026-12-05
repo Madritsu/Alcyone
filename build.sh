@@ -9,7 +9,7 @@ MAC_SCHEME="Rule34SwiftMac"
 TARGET_APP_NAME="Alcyone-Unsigned.app"
 IPA_NAME="Alcyone.ipa"
 DMG_NAME="Alcyone.dmg"
-ANDROID_APK_NAME="Alcyone-Android.apk"
+ANDROID_APK_NAME="Alcyone.apk"
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ANDROID_DIR="$ROOT_DIR/android"
 ANDROID_LOCAL_PROPERTIES="$ANDROID_DIR/local.properties"
@@ -161,19 +161,33 @@ if [ "$BUILD_TARGET" = "iphone" ] || [ "$BUILD_TARGET" = "github" ]; then
     exit 1
   fi
 
-  echo "=== Applying ad-hoc signature ==="
-  codesign --force --deep --sign - "$TARGET_APP_NAME"
+  echo "=== Preparing IPA package ==="
+  IPA_STAGING="$BUILD_ROOT/ipa-staging"
+  IPA_PAYLOAD="$IPA_STAGING/Payload"
+  mkdir -p "$IPA_PAYLOAD"
+  ditto "$TARGET_APP_NAME" "$IPA_PAYLOAD/$IOS_PRODUCT_NAME.app"
 
-  echo "=== Creating .ipa ==="
-  mkdir -p Payload
-  cp -r "$TARGET_APP_NAME" Payload/
-  zip -vr "$IPA_NAME" Payload/
-  rm -rf Payload
+  # LiveContainer expects an IPA archive containing Payload/<AppName>.app.
+  # Keep the app bundle's executable bits, symlinks, and resource metadata.
+  (
+    cd "$IPA_STAGING"
+    /usr/bin/zip -qry "$BUILD_ROOT/$IPA_NAME" Payload
+  )
 
-  mv "$IPA_NAME" "$ROOT_DIR/"
+  if ! /usr/bin/unzip -tq "$BUILD_ROOT/$IPA_NAME" >/dev/null; then
+    echo "IPA archive is invalid: $BUILD_ROOT/$IPA_NAME"
+    exit 1
+  fi
+  IPA_FILE_LIST="$BUILD_ROOT/ipa-file-list.txt"
+  /usr/bin/unzip -Z1 "$BUILD_ROOT/$IPA_NAME" > "$IPA_FILE_LIST"
+  if ! grep -Fq "Payload/$IOS_PRODUCT_NAME.app/" "$IPA_FILE_LIST"; then
+    echo "IPA is missing Payload/$IOS_PRODUCT_NAME.app"
+    exit 1
+  fi
+
+  ditto "$BUILD_ROOT/$IPA_NAME" "$ROOT_DIR/$IPA_NAME"
 
   echo "=== Done: $ROOT_DIR/$IPA_NAME ==="
-
 fi
 
 if [ "$BUILD_TARGET" = "mac" ] || [ "$BUILD_TARGET" = "github" ]; then

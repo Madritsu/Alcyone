@@ -13,6 +13,7 @@
 		111111111111111111111103 /* AutocompleteItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 111111111111111111111003 /* AutocompleteItem.swift */; };
 		111111111111111111111104 /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 111111111111111111111004 /* KeychainStore.swift */; };
 		111111111111111111111105 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 111111111111111111111005 /* AppSettings.swift */; };
+		1111111111111111111111A6 /* UpdateService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1111111111111111111111A5 /* UpdateService.swift */; };
 		111111111111111111111106 /* FavoritesStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 111111111111111111111006 /* FavoritesStore.swift */; };
 		111111111111111111111107 /* Rule34APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 111111111111111111111007 /* Rule34APIClient.swift */; };
 		111111111111111111111108 /* GalleryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 111111111111111111111008 /* GalleryViewModel.swift */; };
@@ -51,6 +52,7 @@
 		111111111111111111111003 /* AutocompleteItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutocompleteItem.swift; sourceTree = "<group>"; };
 		111111111111111111111004 /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
 		111111111111111111111005 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		1111111111111111111111A5 /* UpdateService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateService.swift; sourceTree = "<group>"; };
 		111111111111111111111006 /* FavoritesStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesStore.swift; sourceTree = "<group>"; };
 		111111111111111111111007 /* Rule34APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Rule34APIClient.swift; sourceTree = "<group>"; };
 		111111111111111111111008 /* GalleryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryViewModel.swift; sourceTree = "<group>"; };
@@ -150,6 +152,7 @@
 			children = (
 				111111111111111111111004 /* KeychainStore.swift */,
 				111111111111111111111005 /* AppSettings.swift */,
+				1111111111111111111111A5 /* UpdateService.swift */,
 				111111111111111111111022 /* AppCoordinator.swift */,
 				111111111111111111111028 /* Rule34AccountService.swift */,
 				111111111111111111111030 /* Rule34TagMetadataStore.swift */,
@@ -293,6 +296,7 @@
 				111111111111111111111103 /* AutocompleteItem.swift in Sources */,
 				111111111111111111111104 /* KeychainStore.swift in Sources */,
 				111111111111111111111105 /* AppSettings.swift in Sources */,
+				1111111111111111111111A6 /* UpdateService.swift in Sources */,
 				111111111111111111111106 /* FavoritesStore.swift in Sources */,
 				111111111111111111111116 /* ImageCacheStore.swift in Sources */,
 				111111111111111111111107 /* Rule34APIClient.swift in Sources */,
@@ -457,7 +461,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.5;
+				MARKETING_VERSION = 2.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.local.Alcyone;
 				PRODUCT_NAME = Alcyone;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -487,7 +491,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.5;
+				MARKETING_VERSION = 2.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.local.Alcyone;
 				PRODUCT_NAME = Alcyone;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";

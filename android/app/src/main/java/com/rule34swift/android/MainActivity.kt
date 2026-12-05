@@ -342,6 +342,9 @@ private fun Rule34SwiftApp(
         } else Icon(icon, label)
     }
 
+    // Update dialog (GitHub Releases) and the quiet check at launch.
+    UpdatePrompt()
+
     Box(Modifier.fillMaxSize()) {
       Row(Modifier.fillMaxSize().background(colors.background)) {
         if (useRail) {
@@ -854,12 +857,14 @@ private fun SettingsScreen(state: GalleryState, visit: Int, cacheContext: androi
             fileMessage?.let { Text(it, color = MaterialTheme.colorScheme.onSurfaceVariant) }
         }
 
+        UpdateSettingsCard()
+
         Spacer(Modifier.height(8.dp))
     }
 }
 
 @Composable
-private fun SectionHeader(icon: ImageVector, title: String, subtitle: String) {
+internal fun SectionHeader(icon: ImageVector, title: String, subtitle: String) {
     val colors = MaterialTheme.colorScheme
     Row(verticalAlignment = Alignment.CenterVertically) {
         Surface(shape = CircleShape, color = colors.primaryContainer, modifier = Modifier.size(44.dp)) {
@@ -996,11 +1001,19 @@ private fun ZoomableImage(url: String, key: String, initialScale: Float) {
                 })
             }
             .pointerInput(url) {
-                detectTransformGestures { _, pan, zoom, _ ->
-                    scale = (scale * zoom).coerceIn(1f, 5f)
+                detectTransformGestures { centroid, pan, zoom, _ ->
+                    val oldScale = scale
+                    val newScale = (oldScale * zoom).coerceIn(1f, 5f)
+                    val scaleFactor = newScale / oldScale
+
+                    // Keep the content under the pinch midpoint stationary as it scales.
+                    val focalOffset = centroid - Offset(box.width / 2f, box.height / 2f)
+                    val newOffset = focalOffset + (offset - focalOffset) * scaleFactor + pan
+
+                    scale = newScale
                     val maxX = box.width * (scale - 1f) / 2f
                     val maxY = box.height * (scale - 1f) / 2f
-                    offset = Offset((offset.x + pan.x).coerceIn(-maxX, maxX), (offset.y + pan.y).coerceIn(-maxY, maxY))
+                    offset = Offset(newOffset.x.coerceIn(-maxX, maxX), newOffset.y.coerceIn(-maxY, maxY))
                 }
             },
         contentAlignment = Alignment.Center

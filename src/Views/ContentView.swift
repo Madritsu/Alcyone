@@ -147,14 +147,14 @@ struct ContentView: View {
 
                 if isAuthenticating {
                     ProgressView()
-                        .tint(.accentColor)
+                        .tint(.alcyoneAccent)
                 } else {
                     Button("Unlock") {
                         shouldAutoAuthenticate = true
                         Task { await requestUnlockIfNeeded() }
                     }
                     .buttonStyle(.borderedProminent)
-                    .tint(.accentColor)
+                    .tint(.alcyoneAccent)
                 }
             }
             .padding(28)
@@ -257,7 +257,7 @@ struct ContentView: View {
                 SettingsView(settings: settings)
             }
         }
-        .tint(.accentColor)
+        .tint(.alcyoneAccent)
     }
     #endif
 
@@ -289,6 +289,6 @@ struct ContentView: View {
                     Label("Settings", systemImage: "gearshape.fill")
                 }
         }
-        .tint(.accentColor)
+        .tint(.alcyoneAccent)
     }
 }

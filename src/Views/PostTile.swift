@@ -49,7 +49,7 @@ struct R34RemoteImage: View {
                 ZStack {
                     Color.gray.opacity(0.18)
                     ProgressView()
-                        .tint(.accentColor)
+                        .tint(.alcyoneAccent)
                 }
             case .success(let image):
                 #if canImport(UIKit)

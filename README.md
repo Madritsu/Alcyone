@@ -74,6 +74,14 @@ You can also choose a target directly:
 
 The `github` target creates `Alcyone.ipa` and `Alcyone.dmg` in the repository root. The DMG contains `Alcyone.app` and an Applications shortcut. The `mac` target also copies the standalone app to `macOS/build/Alcyone.app`. These are development builds: they use ad-hoc signing and are not notarized or prepared for App Store release. The script prepares local files; publish them to a GitHub Release manually.
 
+To update the version numbers, run:
+
+```sh
+./version.sh
+```
+
+The script shows the current Android, iOS, and macOS versions, then prompts for each platform. Press Enter to keep a platform's current version. iOS and macOS values are updated in both Debug and Release configurations.
+
 You can also open either project in Xcode:
 
 ```sh
@@ -192,6 +200,14 @@ Alcyone (Альцион) — клиент без рекламы для поис�
 ```
 
 Команда `github` создаёт в корне `Alcyone.ipa` и `Alcyone.dmg`. В DMG находятся `Alcyone.app` и ярлык Applications. Команда `mac` также сохраняет отдельное приложение в `macOS/build/Alcyone.app`. Это сборки для разработки: они подписываются ad-hoc, не проходят нотариальное заверение и не подготовлены к публикации в App Store. Скрипт готовит файлы локально; в GitHub Releases их нужно загрузить вручную.
+
+Чтобы изменить номера версий, запустите:
+
+```sh
+./version.sh
+```
+
+Скрипт показывает текущие версии Android, iOS и macOS, затем отдельно спрашивает новую версию для каждой платформы. Нажмите Enter, чтобы оставить текущую. Версии iOS и macOS обновляются в конфигурациях Debug и Release.
 
 Проекты можно открыть и собрать в Xcode:
 

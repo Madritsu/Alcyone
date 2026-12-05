@@ -23,7 +23,7 @@ struct PostInfoView: View {
 
                     if isLoading {
                         ProgressView()
-                            .tint(.accentColor)
+                            .tint(.alcyoneAccent)
                             .frame(maxWidth: .infinity, alignment: .center)
                     } else if let errorMessage {
                         R34EmptyStateView(title: "Info not available", systemImage: "info.circle", message: errorMessage)

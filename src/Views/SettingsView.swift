@@ -134,6 +134,13 @@ struct SettingsView: View {
                     }
                 }
 
+                Section("Updates") {
+                    UpdateControls()
+                    Text("Updates come from GitHub Releases. iOS saves the IPA to a folder you choose; install it with your sideloading tool.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+
                 Section("Cache") {
                     HStack {
                         Text("Image cache")
@@ -166,7 +173,7 @@ struct SettingsView: View {
                             Image(systemName: "keyboard.chevron.compact.down")
                                 .font(.title3)
                         }
-                        .tint(.accentColor)
+                        .tint(.alcyoneAccent)
                     }
                 }
             }

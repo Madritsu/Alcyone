@@ -137,3 +137,36 @@
 "Complete Rule34 verification" = "Complete Rule34 verification";
 "Age verification" = "Age verification";
 "Album" = "Album";
+
+/* Updates */
+"Updates" = "Updates";
+"Version" = "Version";
+"Check for updates" = "Check for updates";
+"Check for updates automatically" = "Check for updates automatically";
+"Checking for updates…" = "Checking for updates…";
+"You're up to date" = "You're up to date";
+"Alcyone %@ is the latest version." = "Alcyone %@ is the latest version.";
+"Alcyone %@ is available" = "Alcyone %@ is available";
+"You have %@. Size: %@" = "You have %@. Size: %@";
+"The app will download the update, replace itself and restart." = "The app will download the update, replace itself and restart.";
+"iOS cannot install apps by itself: the IPA will be saved to a folder you choose (for example Downloads) and installed with your sideloading tool." = "iOS cannot install apps by itself: the IPA will be saved to a folder you choose (for example Downloads) and installed with your sideloading tool.";
+"Updates come from GitHub Releases. iOS saves the IPA to a folder you choose; install it with your sideloading tool." = "Updates come from GitHub Releases. iOS saves the IPA to a folder you choose; install it with your sideloading tool.";
+"Skip this version" = "Skip this version";
+"Later" = "Later";
+"Install and restart" = "Install and restart";
+"Downloading Alcyone %@…" = "Downloading Alcyone %@…";
+"Installing the update. Alcyone will restart…" = "Installing the update. Alcyone will restart…";
+"Alcyone %@ is downloaded" = "Alcyone %@ is downloaded";
+"Choose where to save the IPA file." = "Choose where to save the IPA file.";
+"Save…" = "Save…";
+"Saved" = "Saved";
+"Alcyone %@ is saved. Install it with your sideloading tool." = "Alcyone %@ is saved. Install it with your sideloading tool.";
+"Update failed" = "Update failed";
+"Open releases page" = "Open releases page";
+"Close" = "Close";
+"No releases were found on GitHub." = "No releases were found on GitHub.";
+"The latest release has no file for this platform." = "The latest release has no file for this platform.";
+"GitHub answered with HTTP %ld." = "GitHub answered with HTTP %ld.";
+"The downloaded file is damaged (checksum mismatch). Try again." = "The downloaded file is damaged (checksum mismatch). Try again.";
+"Alcyone cannot replace itself in this location. Move it to the Applications folder and try again." = "Alcyone cannot replace itself in this location. Move it to the Applications folder and try again.";
+"Installation failed: %@" = "Installation failed: %@";

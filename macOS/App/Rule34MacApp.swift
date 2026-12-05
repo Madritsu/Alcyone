@@ -12,12 +12,16 @@ struct Rule34MacApp: App {
             MacContentView(settings: settings)
                 .preferredColorScheme(.dark)
                 .frame(minWidth: 760, minHeight: 620)
+                .updatePrompts()
                 .task { updateCacheSize() }
         }
         .defaultSize(width: 1440, height: 920)
         .windowStyle(.titleBar)
         .windowToolbarStyle(.unified)
         .commands {
+            CommandGroup(after: .appInfo) {
+                Button("Check for Updates…") { Task { await UpdateManager.shared.check(manual: true) } }
+            }
             CommandMenu("Cache") {
                 Text("Cache: \(cacheSize)")
                     .onAppear { updateCacheSize() }
@@ -166,6 +170,10 @@ private struct MacSettingsView: View {
                             Rectangle().fill(.white.opacity(0.07)).frame(height: 1)
                             qualityPickerRow("Viewer", detail: "Opened posts", selection: $settings.fullViewQuality)
                         }
+                    }
+
+                    MacSettingsCard(title: "Updates", subtitle: "Alcyone checks GitHub Releases and installs new versions by itself.", symbol: "arrow.down.circle") {
+                        UpdateControls()
                     }
 
                     MacSettingsCard(title: "Saved posts", subtitle: "Move your collection between app installs.", symbol: "heart") {

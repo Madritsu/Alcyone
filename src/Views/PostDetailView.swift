@@ -44,7 +44,7 @@ struct PostDetailView: View {
 
             if isLoadingDetails {
                 ProgressView()
-                    .tint(.accentColor)
+                    .tint(.alcyoneAccent)
             } else {
                 mediaView
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -297,7 +297,7 @@ private struct R34ZoomableImage: View {
             switch loader.phase {
             case .idle, .loading:
                 ProgressView()
-                    .tint(.accentColor)
+                    .tint(.alcyoneAccent)
             case .success(let image):
                 #if canImport(UIKit) && !os(macOS)
                 ZoomableScrollImage(image: image)
