@@ -26,7 +26,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		0AFFE56830A8815100D2A0C1 /* icons.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = icons.icon; sourceTree = "<group>"; };
+		0AFFE56830A8815100D2A0C1 /* icons.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = ../src/icons.icon; sourceTree = "<group>"; };
 		AA000000000000000000001 /* App/Rule34MacApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/Rule34MacApp.swift; sourceTree = SOURCE_ROOT; };
 		AA000000000000000000002 /* Views/MacContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/MacContentView.swift; sourceTree = SOURCE_ROOT; };
 		AA000000000000000000003 /* ../src/Models/Rule34Post.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ../src/Models/Rule34Post.swift; sourceTree = SOURCE_ROOT; };
@@ -208,7 +208,7 @@
 				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
 				CURRENT_PROJECT_VERSION = 5;
-				MARKETING_VERSION = 2.0.0;
+				MARKETING_VERSION = 2.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.local.AlcyoneMac;
 				PRODUCT_NAME = Alcyone;
 				SDKROOT = macosx;
@@ -231,7 +231,7 @@
 				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
 				CURRENT_PROJECT_VERSION = 5;
-				MARKETING_VERSION = 2.0.0;
+				MARKETING_VERSION = 2.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.local.AlcyoneMac;
 				PRODUCT_NAME = Alcyone;
 				SDKROOT = macosx;
