@@ -75,8 +75,8 @@ struct PostInfoView: View {
                     .font(.caption.weight(.medium))
                     .padding(.horizontal, 8)
                     .padding(.vertical, 4)
-                    .background(displayMode == .api ? Color.blue.opacity(0.2) : Color.green.opacity(0.2))
-                    .foregroundStyle(displayMode == .api ? .blue : .green)
+                    .background(displayMode == .api ? Color.alcyoneAccent.opacity(0.2) : Color.green.opacity(0.2))
+                    .foregroundStyle(displayMode == .api ? Color.alcyoneAccent : Color.green)
                     .clipShape(Capsule())
             }
             HStack(spacing: 12) {

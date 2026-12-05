@@ -67,7 +67,7 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSFaceIDUsageDescription</key>
-	<string>Face ID unlocks your private viewer.</string>
+	<string>Biometric authentication unlocks your private viewer.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>This app needs access to save media to your photo library</string>
 	<key>NSPhotoLibraryUsageDescription</key>

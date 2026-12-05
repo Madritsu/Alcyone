@@ -13,6 +13,7 @@ struct Rule34SwiftApp: App {
         WindowGroup {
             ContentView(settings: settings)
                 .preferredColorScheme(.dark)
+                .tint(.alcyoneAccent)
                 .updatePrompts()
                 .frame(minWidth: 900, minHeight: 600)
         }
@@ -23,6 +24,7 @@ struct Rule34SwiftApp: App {
         WindowGroup {
             ContentView(settings: settings)
                 .preferredColorScheme(.dark)
+                .tint(.alcyoneAccent)
                 .updatePrompts()
         }
         #endif

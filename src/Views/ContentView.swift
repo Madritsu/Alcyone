@@ -10,6 +10,7 @@ struct ContentView: View {
     @State private var isObscured = false
     @State private var isAppLocked = false
     @State private var isAuthenticating = false
+    @State private var hasPendingUnlock = false
     @State private var lockError: String?
     @State private var hasUnlockedOnMacThisLaunch = false
     @State private var shouldAutoAuthenticate = true
@@ -70,8 +71,9 @@ struct ContentView: View {
                     isObscured = false
                 }
                 // Re-authenticate only after the app was locked again.
-                // A successful Face ID request sets isAppLocked to false.
-                if isAppLocked && !isAuthenticating && shouldAutoAuthenticate {
+                // Finish successful biometric auth after the app has returned to the foreground.
+                finishPendingUnlockIfActive()
+                if isAppLocked && !hasPendingUnlock && !isAuthenticating && shouldAutoAuthenticate {
                     Task { await requestUnlockIfNeeded() }
                 }
             } else if newPhase == .inactive || newPhase == .background {
@@ -127,7 +129,7 @@ struct ContentView: View {
                     .font(.system(size: 48, weight: .medium))
                     .foregroundStyle(.tint)
                 #else
-                Image(systemName: "faceid")
+                Image(systemName: "lock.shield.fill")
                     .font(.system(size: 48, weight: .medium))
                     .foregroundStyle(.tint)
                 #endif
@@ -139,7 +141,7 @@ struct ContentView: View {
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
                 #else
-                Text(lockError ?? NSLocalizedString("Confirm Face ID to continue", comment: "App lock"))
+                Text(lockError ?? NSLocalizedString("Confirm biometric authentication to continue", comment: "App lock"))
                     .font(.callout)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -191,8 +193,8 @@ struct ContentView: View {
         let reason = NSLocalizedString("Unlock Alcyone with your Mac password", comment: "Mac authentication prompt")
         #else
         let policy = LAPolicy.deviceOwnerAuthenticationWithBiometrics
-        let unavailableMessage = NSLocalizedString("Face ID is unavailable on this device", comment: "App lock")
-        let reason = NSLocalizedString("Unlock your private viewer", comment: "Face ID prompt")
+        let unavailableMessage = NSLocalizedString("Biometric authentication is unavailable on this device", comment: "App lock")
+        let reason = NSLocalizedString("Unlock your private viewer", comment: "Biometric prompt")
         #endif
 
         var error: NSError?
@@ -211,13 +213,24 @@ struct ContentView: View {
                 #if targetEnvironment(macCatalyst) || os(macOS)
                 hasUnlockedOnMacThisLaunch = true
                 #endif
-                withAnimation(.easeOut(duration: 0.2)) {
-                    isAppLocked = false
+                hasPendingUnlock = true
+                Task { @MainActor in
+                    await Task.yield()
+                    finishPendingUnlockIfActive()
                 }
             }
         } catch {
             lockError = error.localizedDescription
             shouldAutoAuthenticate = false
+        }
+    }
+
+    @MainActor
+    private func finishPendingUnlockIfActive() {
+        guard hasPendingUnlock, scenePhase == .active else { return }
+        hasPendingUnlock = false
+        withAnimation(.easeOut(duration: 0.2)) {
+            isAppLocked = false
         }
     }
 

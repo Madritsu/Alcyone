@@ -1,8 +1,8 @@
 "Hidden" = "Скрыто";
 "Locked" = "Заблокировано";
-"Confirm Face ID to continue" = "Подтвердите Face ID для продолжения";
+"Confirm biometric authentication to continue" = "Подтвердите биометрическую проверку, чтобы продолжить";
 "Unlock" = "Разблокировать";
-"Face ID is unavailable on this device" = "Face ID недоступен на этом устройстве";
+"Biometric authentication is unavailable on this device" = "Биометрическая проверка недоступна на этом устройстве";
 "Unlock your private viewer" = "Разблокируйте приватный просмотрщик";
 "Browse" = "Просмотр";
 "Search" = "Поиск";
@@ -25,8 +25,8 @@
 "Low uses preview images, Medium uses compressed versions, High loads originals" = "Низкое использует превью, среднее — сжатые версии, высокое — оригиналы";
 "Privacy" = "Приватность";
 "Blur in app switcher" = "Размывать в переключателе приложений";
-"Require Face ID when opening" = "Запрашивать Face ID при открытии";
-"The app stays blurred until Face ID confirms access. If Face ID is unavailable in LiveContainer, leave this turned off." = "Приложение остаётся размытым до подтверждения Face ID. Если Face ID недоступен в LiveContainer, не включайте эту опцию.";
+"Require biometric authentication when opening" = "Требовать биометрическую проверку при открытии";
+"The app stays blurred until biometric authentication confirms access. If biometrics are unavailable in LiveContainer, leave this turned off." = "Приложение остаётся размытым до подтверждения биометрической проверкой. Если в LiveContainer биометрия недоступна, отключите эту настройку.";
 "Require Mac password when opening" = "Запрашивать пароль Mac при запуске";
 "The app stays locked until macOS verifies the current user with Touch ID or their password." = "Приложение остаётся заблокированным, пока macOS не подтвердит текущего пользователя через Touch ID или пароль.";
 "Enter your Mac password to continue" = "Введите пароль Mac для продолжения";

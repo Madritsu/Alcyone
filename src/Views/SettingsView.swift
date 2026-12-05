@@ -93,9 +93,9 @@ struct SettingsView: View {
                         .font(.caption)
                         .foregroundStyle(.secondary)
                     #else
-                    Toggle("Require Face ID when opening", isOn: $settings.appLockEnabled)
+                    Toggle("Require biometric authentication when opening", isOn: $settings.appLockEnabled)
 
-                    Text("The app stays blurred until Face ID confirms access. If Face ID is unavailable in LiveContainer, leave this turned off.")
+                    Text("The app stays blurred until biometric authentication confirms access. If biometrics are unavailable in LiveContainer, leave this turned off.")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                     #endif
@@ -162,6 +162,7 @@ struct SettingsView: View {
 
             }
             .navigationTitle("Settings")
+            .tint(.alcyoneAccent)
             .toolbar {
                 ToolbarItemGroup(placement: .keyboard) {
                     Spacer()
@@ -225,7 +226,7 @@ struct SettingsView: View {
         let data = favoritesStore.exportFavoritesData()
 
         let temp = FileManager.default.temporaryDirectory
-        let fileName = "Rule34Swift_favorites.json"
+        let fileName = "Alcyone_favorites.json"
         let url = temp.appendingPathComponent(fileName)
 
         do {

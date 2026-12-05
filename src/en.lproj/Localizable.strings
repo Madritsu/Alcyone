@@ -1,8 +1,8 @@
 "Hidden" = "Hidden";
 "Locked" = "Locked";
-"Confirm Face ID to continue" = "Confirm Face ID to continue";
+"Confirm biometric authentication to continue" = "Confirm biometric authentication to continue";
 "Unlock" = "Unlock";
-"Face ID is unavailable on this device" = "Face ID is unavailable on this device";
+"Biometric authentication is unavailable on this device" = "Biometric authentication is unavailable on this device";
 "Unlock your private viewer" = "Unlock your private viewer";
 "Browse" = "Browse";
 "Search" = "Search";
@@ -25,8 +25,8 @@
 "Low uses preview images, Medium uses compressed versions, High loads originals" = "Low uses preview images, Medium uses compressed versions, High loads originals";
 "Privacy" = "Privacy";
 "Blur in app switcher" = "Blur in app switcher";
-"Require Face ID when opening" = "Require Face ID when opening";
-"The app stays blurred until Face ID confirms access. If Face ID is unavailable in LiveContainer, leave this turned off." = "The app stays blurred until Face ID confirms access. If Face ID is unavailable in LiveContainer, leave this turned off.";
+"Require biometric authentication when opening" = "Require biometric authentication when opening";
+"The app stays blurred until biometric authentication confirms access. If biometrics are unavailable in LiveContainer, leave this turned off." = "The app stays blurred until biometric authentication confirms access. If biometrics are unavailable in LiveContainer, leave this turned off.";
 "Require Mac password when opening" = "Require Mac password when opening";
 "The app stays locked until macOS verifies the current user with Touch ID or their password." = "The app stays locked until macOS verifies the current user with Touch ID or their password.";
 "Enter your Mac password to continue" = "Enter your Mac password to continue";

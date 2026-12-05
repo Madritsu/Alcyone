@@ -72,7 +72,7 @@ struct Rule34MacApp: App {
     private func exportFavorites() {
         let panel = NSSavePanel()
         panel.title = "Export favorites"
-        panel.nameFieldStringValue = "Rule34Swift_favorites.json"
+        panel.nameFieldStringValue = "Alcyone_favorites.json"
         panel.allowedContentTypes = [.json]
         panel.allowsOtherFileTypes = false
         guard panel.runModal() == .OK, let url = panel.url else { return }
