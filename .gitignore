@@ -22,3 +22,5 @@ keystore.properties
 **/.idea/
 *.xcuserstate
 xcuserdata/
+
+**/.kotlin/

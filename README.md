@@ -140,7 +140,6 @@ The iOS, macOS and Android apps keep their local app data separately. Use the fa
 ### Credits
 
 - **Ruxx** was reviewed as a reference while researching downloader options: [trickerer01/Ruxx](https://github.com/trickerer01/Ruxx).
-- The app icon uses artwork by [Paschi on Rule34.xxx](https://rule34.xxx/index.php?page=account&s=profile&uname=paschi), with the artist's permission. It is not covered by the MIT license.
 
 ## Русский
 
@@ -267,4 +266,3 @@ xattr -cr /Applications/Alcyone.app
 ### Благодарности
 
 - **Ruxx** мы изучали как ориентир при поиске решения для загрузчика: [trickerer01/Ruxx](https://github.com/trickerer01/Ruxx).
-- В иконке приложения используется artwork автора [Paschi на Rule34.xxx](https://rule34.xxx/index.php?page=account&s=profile&uname=paschi), с разрешения автора. Лицензия MIT его не касается.
