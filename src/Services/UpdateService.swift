@@ -317,66 +317,118 @@ private final class FileDownloader: NSObject, URLSessionDownloadDelegate, @unche
 
 #if os(macOS)
 enum MacInstaller {
-    /// Mounts the DMG, copies the new app next to the current one, then lets a small helper script
-    /// swap the bundles after this process quits and relaunch the app.
+    /// Requests administrator authorization, stages the app in /Applications, and starts a helper
+    /// that replaces the running bundle after this process exits.
     static func installAndRelaunch(from dmg: URL) throws {
         let fm = FileManager.default
         let appURL = Bundle.main.bundleURL
-        let parent = appURL.deletingLastPathComponent()
-        guard fm.isWritableFile(atPath: parent.path), !appURL.path.hasPrefix("/Volumes/"), !appURL.path.contains("/AppTranslocation/") else {
+        guard !appURL.path.hasPrefix("/Volumes/"), !appURL.path.contains("/AppTranslocation/") else {
             throw UpdateError.notWritable
         }
 
-        let mountPoint = fm.temporaryDirectory.appendingPathComponent("AlcyoneMount-\(UUID().uuidString)")
-        try fm.createDirectory(at: mountPoint, withIntermediateDirectories: true)
-        _ = try run("/usr/bin/hdiutil", ["attach", "-nobrowse", "-readonly", "-noverify", "-noautoopen", "-mountpoint", mountPoint.path, dmg.path])
-        defer {
-            _ = try? run("/usr/bin/hdiutil", ["detach", "-force", mountPoint.path])
-            try? fm.removeItem(at: mountPoint)
-        }
+        let token = UUID().uuidString
+        let mountPath = "/tmp/AlcyoneUpdateMount-\(token)"
+        let appPath = "/Applications/Alcyone.app"
+        let stagingPath = "/Applications/.Alcyone-update-\(token).app"
+        let backupPath = "/Applications/.Alcyone-backup-\(token).app"
+        let helperURL = fm.temporaryDirectory.appendingPathComponent("alcyone-update-swap-\(token).sh")
+        let installerURL = fm.temporaryDirectory.appendingPathComponent("alcyone-update-install-\(token).sh")
+        let pid = ProcessInfo.processInfo.processIdentifier
 
-        let contents = try fm.contentsOfDirectory(at: mountPoint, includingPropertiesForKeys: nil)
-        guard let newApp = contents.first(where: { $0.pathExtension == "app" }) else {
-            throw UpdateError.installFailed("Alcyone.app was not found inside the disk image.")
-        }
-
-        // Stage next to the destination so the final swap is an atomic rename on the same volume.
-        let staging = parent.appendingPathComponent(".Alcyone-update.app")
-        try? fm.removeItem(at: staging)
-        _ = try run("/usr/bin/ditto", [newApp.path, staging.path])
-        _ = try? run("/usr/bin/xattr", ["-cr", staging.path])
-
-        let script = """
+        let helper = """
         #!/bin/sh
-        PID=\(ProcessInfo.processInfo.processIdentifier)
-        APP="\(appURL.path)"
-        NEW="\(staging.path)"
-        OLD="$APP.old"
-        while kill -0 "$PID" 2>/dev/null; do sleep 0.3; done
-        rm -rf "$OLD"
-        if mv "$APP" "$OLD"; then
-          if mv "$NEW" "$APP"; then
-            rm -rf "$OLD"
-          else
-            mv "$OLD" "$APP"
+        set -eu
+        PID=\(pid)
+        APP=\(shellQuote(appPath))
+        NEW=\(shellQuote(stagingPath))
+        OLD=\(shellQuote(backupPath))
+        CONSOLE_UID=$(/usr/bin/stat -f %u /dev/console)
+
+        while kill -0 "$PID" 2>/dev/null; do sleep 0.25; done
+
+        if [ -e "$APP" ]; then /bin/mv "$APP" "$OLD"; fi
+        if ! /bin/mv "$NEW" "$APP"; then
+          if [ -e "$OLD" ]; then /bin/mv "$OLD" "$APP"; fi
+          exit 1
+        fi
+
+        /usr/bin/xattr -cr "$APP" 2>/dev/null || true
+        if [ "$CONSOLE_UID" -gt 0 ]; then
+          if ! /bin/launchctl asuser "$CONSOLE_UID" /usr/bin/open -n "$APP"; then
+            /bin/rm -rf "$APP"
+            if [ -e "$OLD" ]; then
+              /bin/mv "$OLD" "$APP"
+              /bin/launchctl asuser "$CONSOLE_UID" /usr/bin/open -n "$APP" || true
+            fi
+            exit 1
           fi
         fi
-        rm -rf "$NEW"
-        /usr/bin/xattr -cr "$APP" 2>/dev/null
-        /usr/bin/open "$APP"
-        rm -f "$0"
-        """
-        let scriptURL = fm.temporaryDirectory.appendingPathComponent("alcyone-update-\(UUID().uuidString).sh")
-        try script.write(to: scriptURL, atomically: true, encoding: .utf8)
-        try fm.setAttributes([.posixPermissions: 0o755], ofItemAtPath: scriptURL.path)
 
-        let helper = Process()
-        helper.executableURL = URL(fileURLWithPath: "/bin/sh")
-        helper.arguments = ["-c", "nohup /bin/sh '\(scriptURL.path)' >/dev/null 2>&1 &"]
-        try helper.run()
-        helper.waitUntilExit()
+        /bin/rm -rf "$OLD" "$NEW"
+        /bin/rm -f "$0"
+        """
+
+        let installer = """
+        #!/bin/sh
+        set -eu
+        DMG=\(shellQuote(dmg.path))
+        MOUNT=\(shellQuote(mountPath))
+        STAGING=\(shellQuote(stagingPath))
+        HELPER=\(shellQuote(helperURL.path))
+        MOUNTED=0
+        cleanup() {
+          if [ "$MOUNTED" -eq 1 ]; then /usr/bin/hdiutil detach -quiet -force "$MOUNT" >/dev/null 2>&1 || true; fi
+          /bin/rmdir "$MOUNT" 2>/dev/null || true
+        }
+        trap cleanup EXIT
+
+        /bin/mkdir -p "$MOUNT"
+        /usr/bin/hdiutil attach -nobrowse -readonly -noverify -noautoopen -mountpoint "$MOUNT" "$DMG" >/dev/null
+        MOUNTED=1
+        SOURCE="$MOUNT/Alcyone.app"
+        if [ ! -d "$SOURCE" ]; then
+          SOURCE=$(/usr/bin/find "$MOUNT" -maxdepth 1 -type d -name '*.app' -print -quit)
+        fi
+        if [ -z "$SOURCE" ] || [ ! -d "$SOURCE" ]; then
+          echo "Alcyone.app was not found inside the disk image." >&2
+          exit 1
+        fi
+
+        /usr/bin/ditto "$SOURCE" "$STAGING"
+        /usr/bin/xattr -cr "$STAGING" 2>/dev/null || true
+        /usr/bin/hdiutil detach -quiet "$MOUNT"
+        MOUNTED=0
+        /bin/rmdir "$MOUNT"
+        trap - EXIT
+
+        /usr/bin/nohup /bin/sh "$HELPER" >/dev/null 2>&1 </dev/null &
+        """
+
+        try helper.write(to: helperURL, atomically: true, encoding: .utf8)
+        try installer.write(to: installerURL, atomically: true, encoding: .utf8)
+        try fm.setAttributes([.posixPermissions: 0o700], ofItemAtPath: helperURL.path)
+        try fm.setAttributes([.posixPermissions: 0o700], ofItemAtPath: installerURL.path)
+
+        let appleScript = #"""
+        on run argv
+          set installerPath to quoted form of (item 1 of argv)
+          do shell script ("/bin/sh " & installerPath) with administrator privileges
+        end run
+        """#
+        do {
+            _ = try run("/usr/bin/osascript", ["-e", appleScript, installerURL.path])
+            try? fm.removeItem(at: installerURL)
+        } catch {
+            try? fm.removeItem(at: helperURL)
+            try? fm.removeItem(at: installerURL)
+            throw error
+        }
 
         DispatchQueue.main.async { NSApp.terminate(nil) }
+    }
+
+    private static func shellQuote(_ value: String) -> String {
+        "'" + value.replacingOccurrences(of: "'", with: "'\\''") + "'"
     }
 
     @discardableResult
@@ -454,7 +506,8 @@ struct UpdateSheet: View {
                     .frame(maxHeight: 180)
             }
             #if os(macOS)
-            Text("The app will download the update, replace itself and restart.").font(.footnote).foregroundStyle(.secondary)
+            Text("macOS will ask for administrator permission to copy the update into Applications, then restart.")
+                .font(.footnote).foregroundStyle(.secondary)
             #else
             Text("iOS cannot install apps by itself: the IPA will be saved to a folder you choose (for example Downloads) and installed with your sideloading tool.")
                 .font(.footnote).foregroundStyle(.secondary)
