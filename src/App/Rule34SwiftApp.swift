@@ -1,7 +1,11 @@
 import SwiftUI
 
 extension Color {
+    #if os(iOS)
+    static let alcyoneAccent = Color.white
+    #else
     static let alcyoneAccent = Color(red: 1.0, green: 160.0 / 255.0, blue: 10.0 / 255.0)
+    #endif
 }
 
 @main
